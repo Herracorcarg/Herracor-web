@@ -1163,7 +1163,7 @@
           Ingresá la clave de administrador para gestionar el catálogo y ver ventas.
         </p>
         <div class="form-group">
-          <label>Clave Maestra (por defecto: admin123)</label>
+          <label>Clave Maestra</label>
           <input type="password" id="adminMasterPass" placeholder="Ingresá clave..." />
         </div>
         <button class="btn-primary" onclick="unlockAdmin()">ACCEDER AL PANEL</button>
@@ -1211,14 +1211,23 @@
               <input type="number" id="admProdPrice" required placeholder="450000" />
             </div>
           </div>
+
           <div class="form-group">
-            <label>URL Foto Principal del Producto *</label>
-            <input type="url" id="admProdImg" required placeholder="https://..." />
+            <label>Foto Principal del Producto *</label>
+            <input type="file" id="admProdImgFile" accept="image/*" onchange="handleMainImgSelect(this)" style="margin-bottom:6px; background:#f8fafc;" />
+            <div id="admMainImgPreview" style="display:none; margin-bottom:6px; text-align:center;">
+              <img id="admMainImgPreviewTag" src="" alt="Vista previa" style="max-height:110px; border-radius:6px; border:1px solid var(--border); object-fit:cover;" />
+            </div>
+            <input type="text" id="admProdImg" required placeholder="Se completa al subir foto o pegá una URL https://..." oninput="updateMainImgPreview(this.value)" />
           </div>
+
           <div class="form-group">
-            <label>URLs Fotos Extra (separadas por coma)</label>
-            <input type="text" id="admProdExtraImgs" placeholder="https://foto2.jpg, https://foto3.jpg" />
+            <label>Fotos Extra (opcional, podés elegir varias)</label>
+            <input type="file" id="admProdExtraFiles" accept="image/*" multiple onchange="handleExtraImgsSelect(this)" style="margin-bottom:6px; background:#f8fafc;" />
+            <div id="admExtraImgsPreview" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;"></div>
+            <textarea id="admProdExtraImgs" rows="2" placeholder="Se completan al subir fotos o pegá URLs separadas por coma"></textarea>
           </div>
+
           <div class="form-group">
             <label>Breve Descripción Técnica *</label>
             <textarea id="admProdDesc" rows="2" required placeholder="Detalle breve del equipo, potencia, garantía..."></textarea>
@@ -1459,6 +1468,7 @@
     const TRANSFER_ALIAS = "galeogonz.takenos";
     const STORAGE_KEY_PRODUCTS = "herracor_products_v8";
     const ORDER_STATUSES = ["Pendiente", "Confirmado", "Enviado", "Entregado"];
+    const ADMIN_PASS = "Ju848586";
 
     const REAL_PHOTOS = {
       soldadoraTaller: "https://revistaferreteros.com.ar/wp-content/uploads/2026/01/SOLDADORA-IMAGEN-PRINCIPAL.webp",
@@ -1801,7 +1811,7 @@
       },
 
       async loginUser(email, pass) {
-        if (email === "admin@herracor.com" && pass === "admin123") {
+        if (email === "admin@herracor.com" && pass === ADMIN_PASS) {
           const adminUser = { name: "Administrador HERRACOR", email, phone: "Interno", doc: "ADMIN", isAdmin: true };
           localStorage.setItem("herracor_session", JSON.stringify(adminUser));
           return adminUser;
@@ -2188,7 +2198,7 @@
 
     function unlockAdmin() {
       const pass = document.getElementById("adminMasterPass").value;
-      if (pass === "admin123") {
+      if (pass === ADMIN_PASS) {
         isAdminUnlocked = true;
         document.getElementById("adminMasterPass").value = "";
         document.getElementById("adminLockScreen").style.display = "none";
@@ -2198,6 +2208,80 @@
       } else {
         alert("Clave incorrecta.");
       }
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMainImgSelect(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      showToast("Procesando imagen...");
+      try {
+        const dataUrl = await compressImageToDataUrl(file);
+        document.getElementById("admProdImg").value = dataUrl;
+        updateMainImgPreview(dataUrl);
+        showToast("Foto principal lista");
+      } catch (err) {
+        alert("No se pudo cargar la imagen.");
+      }
+    }
+
+    function updateMainImgPreview(src) {
+      const wrap = document.getElementById("admMainImgPreview");
+      const img = document.getElementById("admMainImgPreviewTag");
+      if (src && (src.startsWith("http") || src.startsWith("data:image"))) {
+        img.src = src;
+        wrap.style.display = "block";
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    async function handleExtraImgsSelect(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      showToast("Procesando fotos extra...");
+      try {
+        const newDataUrls = [];
+        for (const f of files) {
+          newDataUrls.push(await compressImageToDataUrl(f));
+        }
+        const field = document.getElementById("admProdExtraImgs");
+        const existing = field.value.trim() ? field.value.split(",").map(s => s.trim()).filter(Boolean) : [];
+        const combined = [...existing, ...newDataUrls];
+        field.value = combined.join(", ");
+        renderExtraImgsPreview(combined);
+        showToast(`${newDataUrls.length} foto(s) extra agregada(s)`);
+      } catch (err) {
+        alert("No se pudieron cargar las fotos extra.");
+      }
+    }
+
+    function renderExtraImgsPreview(urls) {
+      const box = document.getElementById("admExtraImgsPreview");
+      box.innerHTML = urls.map(u => `
+        <img src="${u}" style="width:46px; height:46px; object-fit:cover; border-radius:4px; border:1px solid var(--border);" />
+      `).join("");
     }
 
     function switchAdminTab(tab) {
@@ -2306,6 +2390,7 @@
       if (!p) return;
 
       const gallery = normalizeGallery(p);
+      const extraUrls = gallery.slice(1).map(g => g.url);
       document.getElementById("admProdId").value = p.id;
       document.getElementById("admProdName").value = p.name;
       document.getElementById("admProdCat").value = p.category;
@@ -2314,9 +2399,12 @@
       document.getElementById("admProdOldPrice").value = p.oldPrice;
       document.getElementById("admProdPrice").value = p.price;
       document.getElementById("admProdImg").value = p.img;
-      document.getElementById("admProdExtraImgs").value = gallery.slice(1).map(g => g.url).join(", ");
+      document.getElementById("admProdExtraImgs").value = extraUrls.join(", ");
       document.getElementById("admProdDesc").value = p.description || "";
       document.getElementById("admProdSpecs").value = (p.specs || []).join(", ");
+
+      updateMainImgPreview(p.img);
+      renderExtraImgsPreview(extraUrls);
 
       document.getElementById("admSubmitBtn").textContent = "ACTUALIZAR PRODUCTO";
       document.getElementById("admCancelEditBtn").style.display = "block";
@@ -2337,6 +2425,8 @@
       document.getElementById("adminProductForm").reset();
       document.getElementById("admProdId").value = "";
       document.getElementById("admProdStock").value = "10";
+      document.getElementById("admMainImgPreview").style.display = "none";
+      document.getElementById("admExtraImgsPreview").innerHTML = "";
       document.getElementById("admSubmitBtn").textContent = "GUARDAR PRODUCTO EN TIENDA";
       document.getElementById("admCancelEditBtn").style.display = "none";
     }
