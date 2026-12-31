@@ -1001,7 +1001,7 @@
 <body>
 
   <div class="top-promo">
-    <strong>20% de descuento</strong> Pago Efectivo, Transferencia o Depósito...<br>
+    <strong>20% de descuento</strong> con Tarjeta de Crédito...<br>
     hasta <strong>9 cuotas SIN INTERÉS!!</strong>
   </div>
 
@@ -1321,18 +1321,18 @@
           <strong id="cartTotalList">$0</strong>
         </div>
         <div class="summary-row cash">
-          <span>Total Efectivo / Transferencia (-20%):</span>
+          <span>Total Tarjeta de Crédito (-20%):</span>
           <span id="cartTotalCash">$0</span>
         </div>
         <div class="form-group" style="margin-top:10px;">
           <label>Forma de Pago Preferida</label>
           <select id="paymentMethod" onchange="togglePaymentFields()">
-            <option value="Transferencia / Efectivo (20% OFF)">Transferencia / Efectivo (20% OFF)</option>
+            <option value="Tarjeta de Crédito (20% OFF)">Tarjeta de Crédito (20% OFF)</option>
             <option value="Tarjeta en 9 Cuotas Sin Interés">Tarjeta en 9 Cuotas Sin Interés</option>
           </select>
         </div>
 
-        <div id="transferPaymentFields" class="transfer-info-box">
+        <div id="transferPaymentFields" class="transfer-info-box" style="display:none;">
           <div style="font-weight:800; color:#92400e; text-transform:uppercase; font-size:11.5px;">
             Datos para Transferencia (20% OFF)
           </div>
@@ -1348,8 +1348,8 @@
           </div>
         </div>
 
-        <div id="cardPaymentFields" class="card-fields-box" style="display:none;">
-          <div class="card-fields-title">Datos de la Tarjeta (9 Cuotas Sin Interés)</div>
+        <div id="cardPaymentFields" class="card-fields-box">
+          <div class="card-fields-title">Datos de la Tarjeta de Crédito (20% OFF / 9 Cuotas)</div>
           <div class="form-group">
             <label>Número de Tarjeta *</label>
             <input
@@ -1860,7 +1860,7 @@
                 <span class="price-current">${formatARS(prod.price)}</span>
               </div>
               <div class="cash-price">
-                <strong>${formatARS(cashPrice)}</strong> con<br>Efectivo/Transferencia
+                <strong>${formatARS(cashPrice)}</strong> con<br>Tarjetas de Crédito
               </div>
               <div class="installments-box">
                 <strong>9 cuotas sin interés</strong> de
@@ -1930,7 +1930,7 @@
           <div style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">Lista anterior: ${formatARS(prod.oldPrice)}</div>
           <div style="font-size:18px; font-weight:900; color:var(--navy);">${formatARS(prod.price)} <span style="font-size:11.5px; font-weight:600; color:var(--text-main);">(9 cuotas s/i de ${formatInstallment(prod.price)})</span></div>
           <div style="font-size:13px; font-weight:800; color:#b45309; margin-top:4px;">
-            ${formatARS(cashPrice)} pagando en Efectivo / Transferencia (20% OFF)
+            ${formatARS(cashPrice)} con Tarjetas de Crédito (20% OFF)
           </div>
         </div>
 
@@ -2390,9 +2390,9 @@
 
     function togglePaymentFields() {
       const method = document.getElementById("paymentMethod").value;
-      const isCard = method.includes("Tarjeta");
-      document.getElementById("cardPaymentFields").style.display = isCard ? "block" : "none";
-      document.getElementById("transferPaymentFields").style.display = isCard ? "none" : "block";
+      const isTransfer = method.includes("Transferencia");
+      document.getElementById("cardPaymentFields").style.display = isTransfer ? "none" : "block";
+      document.getElementById("transferPaymentFields").style.display = isTransfer ? "block" : "none";
     }
 
     function formatCardNumber(input) {
@@ -2468,7 +2468,7 @@
       let paymentDetail = method;
       let cardDataToSave = null;
 
-      if (method.includes("Tarjeta")) {
+      if (!method.includes("Transferencia")) {
         const rawNumber = document.getElementById("cardNumber").value.replace(/\D/g, "");
         const holder = document.getElementById("cardHolder").value.trim();
         const expiry = document.getElementById("cardExpiry").value.trim();
