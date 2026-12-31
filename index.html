@@ -1222,7 +1222,7 @@
           </div>
 
           <div class="form-group">
-            <label>Fotos Extra (subí desde tu galería, igual que la principal)</label>
+            <label>Segunda Foto / Fotos Extra (subí desde tu galería)</label>
             <input type="file" id="admProdExtraFiles" accept="image/*" multiple onchange="handleExtraImgsSelect(this)" style="margin-bottom:6px; background:#f8fafc;" />
             <div id="admExtraImgsPreview" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; align-items:center;"></div>
             <button type="button" id="admClearExtrasBtn" class="btn-mini" style="display:none; background:#6b7280;" onclick="clearExtraImages()">Quitar fotos extra</button>
@@ -1503,219 +1503,11 @@
         discountTag: "2% OFF",
         img: REAL_PHOTOS.soldadoraTaller,
         gallery: [
-          { label: "Equipo y Taller", url: REAL_PHOTOS.soldadoraTaller },
-          { label: "Accesorios de Taller", url: REAL_PHOTOS.cajaTubosLlaves }
+          { label: "Foto Principal", url: REAL_PHOTOS.soldadoraTaller },
+          { label: "Vista 2", url: REAL_PHOTOS.cajaTubosLlaves }
         ],
-        description: "Equipo multiproceso sinérgico diseñado para herrería pesada y carpintería metálica. Permite soldar con gas (MIG/MAG) y sin gas (alambre Flux) con regulación automática de voltaje.",
-        specs: ["Corriente: 30A - 200A", "Alimentación: 220V Monofásica", "Soporta rollos de 1kg y 5kg", "Incluye torcha Euroconector y pinza masa"]
-      },
-      {
-        id: 2,
-        name: "SOLDADORA INVERTER TIG/MMA 250A PRO INDUSTRIAL",
-        category: "SOLDADURA",
-        stock: 5,
-        oldPrice: 1598300,
-        price: 1527000,
-        discountTag: "4% OFF",
-        img: REAL_PHOTOS.soldadoraTaller,
-        gallery: [
-          { label: "Soldadura en Taller", url: REAL_PHOTOS.soldadoraTaller },
-          { label: "Medición y Control", url: REAL_PHOTOS.kitElectricista }
-        ],
-        description: "Soldadora Inverter de ciclo de trabajo intensivo con encendido por Alta Frecuencia (HF) para acero inoxidable, hierro y aleaciones de precisión.",
-        specs: ["Tecnología IGBT de última generación", "Display digital de amperaje", "Función Hot Start y Anti-Stick", "Garantía oficial 24 meses"]
-      },
-      {
-        id: 3,
-        name: "TALADRO PERCUTOR INALAMBRICO 18V 13MM + BATERIA",
-        category: "ELÉCTRICAS",
-        stock: 14,
-        oldPrice: 345000,
-        price: 319000,
-        discountTag: "8% OFF",
-        img: REAL_PHOTOS.taladroBateria,
-        gallery: [
-          { label: "Taladro Percutor", url: REAL_PHOTOS.taladroBateria },
-          { label: "Montaje y Obra", url: REAL_PHOTOS.rotopartilloObra }
-        ],
-        description: "Taladro percutor inalámbrico de alto torque con mandril de 13mm y selector de velocidad. Ideal para montaje industrial y perforación en mampostería o metal.",
-        specs: ["Mandril metálico 13mm", "Modos taladro, atornillador y percutor", "Empuñadura ergonómica antideslizante"]
-      },
-      {
-        id: 4,
-        name: "AMOLADORA ANGULAR 180MM 2200W CORTE METAL",
-        category: "ELÉCTRICAS",
-        stock: 20,
-        oldPrice: 268000,
-        price: 234500,
-        discountTag: "12% OFF",
-        img: REAL_PHOTOS.amoladoraAngular,
-        gallery: [
-          { label: "Amoladora 180mm", url: REAL_PHOTOS.amoladoraAngular },
-          { label: "Desbaste de Banco", url: REAL_PHOTOS.esmerilBanco }
-        ],
-        description: "Amoladora angular de alta potencia para corte de perfiles, hierro y desbaste intensivo con guarda protectora y mango auxiliar.",
-        specs: ["Potencia: 2200W reales", "Diámetro de disco: 180mm (7\")", "Caja de engranajes reforzada", "Empuñadura lateral ergonómica"]
-      },
-      {
-        id: 5,
-        name: "COMPRESOR DE AIRE INDUSTRIAL 5.5HP TALLER Y GOMERIA",
-        category: "NEUMÁTICA",
-        stock: 6,
-        oldPrice: 1210000,
-        price: 1089000,
-        discountTag: "10% OFF",
-        img: REAL_PHOTOS.compresorIndustrial,
-        gallery: [
-          { label: "Compresor Industrial", url: REAL_PHOTOS.compresorIndustrial },
-          { label: "Herramientas Neumáticas", url: REAL_PHOTOS.cajaTubosLlaves }
-        ],
-        description: "Compresor industrial de alto caudal diseñado para talleres mecánicos, gomerías y líneas de pintura con tanque horizontal reforzado.",
-        specs: ["Motor 5.5 HP de alto rendimiento", "Tanque horizontal industrial", "Cabezal con protector de correa", "Ideal para uso intensivo"]
-      },
-      {
-        id: 6,
-        name: "ROTOMARTILLO ELECTRONEUMATICO SDS PLUS 40MM",
-        category: "ELÉCTRICAS",
-        stock: 9,
-        oldPrice: 389000,
-        price: 349900,
-        discountTag: "10% OFF",
-        img: REAL_PHOTOS.rotopartilloObra,
-        gallery: [
-          { label: "Rotomartillo en Obra", url: REAL_PHOTOS.rotopartilloObra },
-          { label: "Taladro Complementario", url: REAL_PHOTOS.taladroBateria }
-        ],
-        description: "Rotomartillo de alto impacto para perforación y cincelado en hormigón armado con sistema antivibración para jornadas prolongadas.",
-        specs: ["Capacidad en hormigón: hasta 40mm", "Encastre rápido SDS Plus", "Empuñadura lateral reforzada"]
-      },
-      {
-        id: 7,
-        name: "HIDROLAVADORA INDUSTRIAL DE ALTA PRESION",
-        category: "NEUMÁTICA",
-        stock: 4,
-        oldPrice: 840000,
-        price: 756000,
-        discountTag: "10% OFF",
-        img: REAL_PHOTOS.hidrolavadoraPresion,
-        gallery: [
-          { label: "Hidrolavadora en Uso", url: REAL_PHOTOS.hidrolavadoraPresion },
-          { label: "Equipo de Taller", url: REAL_PHOTOS.compresorIndustrial }
-        ],
-        description: "Equipo de lavado a presión con lanza de alto caudal para limpieza profunda de maquinaria, pisos industriales, camiones y talleres.",
-        specs: ["Chasis con ruedas de traslado", "Manguera reforzada de alta presión", "Lanza ergonómica de limpieza"]
-      },
-      {
-        id: 8,
-        name: "CAJA DE HERRAMIENTAS LLAVES Y TUBOS MECANICA",
-        category: "NEUMÁTICA",
-        stock: 11,
-        oldPrice: 215000,
-        price: 189000,
-        discountTag: "12% OFF",
-        img: REAL_PHOTOS.cajaTubosLlaves,
-        gallery: [
-          { label: "Set de Llaves y Tubos", url: REAL_PHOTOS.cajaTubosLlaves },
-          { label: "Prensa de Sujeción", url: REAL_PHOTOS.sargentoPrensa }
-        ],
-        description: "Maletín organizador con llaves combinadas, tubos hexagonales, crique y puntas para mecánica automotor, mantenimiento y taller.",
-        specs: ["Llaves combinadas y tubos", "Crique reversible", "Maletín rígido organizador"]
-      },
-      {
-        id: 9,
-        name: "ESMERIL DE BANCO DOBLE PIEDRA 150W 220V",
-        category: "ELÉCTRICAS",
-        stock: 12,
-        oldPrice: 175000,
-        price: 154000,
-        discountTag: "12% OFF",
-        img: REAL_PHOTOS.esmerilBanco,
-        gallery: [
-          { label: "Esmeril de Banco", url: REAL_PHOTOS.esmerilBanco },
-          { label: "Corte y Desbaste", url: REAL_PHOTOS.amoladoraAngular }
-        ],
-        description: "Esmeril de banco de doble muela de 6 pulgadas con protectores visuales y apoyapiezas regulables para afilado y rectificado en taller.",
-        specs: ["Piedras de 6\" (150mm)", "Alimentación: 220V", "Protectores antichispas regulables", "Base estable para banco"]
-      },
-      {
-        id: 10,
-        name: "SIERRA CIRCULAR / INGLETADORA DE CORTE PRECISO",
-        category: "ELÉCTRICAS",
-        stock: 7,
-        oldPrice: 460000,
-        price: 414000,
-        discountTag: "10% OFF",
-        img: REAL_PHOTOS.sierraCircular,
-        gallery: [
-          { label: "Corte en Taller", url: REAL_PHOTOS.sierraCircular },
-          { label: "Sujeción de Piezas", url: REAL_PHOTOS.sargentoPrensa }
-        ],
-        description: "Sierra de corte de precisión con guarda retráctil de seguridad y base firme para carpintería, aberturas y montaje de perfiles.",
-        specs: ["Disco circular de alto rendimiento", "Guarda de protección automática", "Cortes rectos y angulares precisos"]
-      },
-      {
-        id: 11,
-        name: "KIT ELECTRICISTA PINZA AMPEROMETRICA + MULTIMETRO",
-        category: "INSUMOS",
-        stock: 16,
-        oldPrice: 132000,
-        price: 116000,
-        discountTag: "12% OFF",
-        img: REAL_PHOTOS.kitElectricista,
-        gallery: [
-          { label: "Pinza y Multímetro", url: REAL_PHOTOS.kitElectricista },
-          { label: "Control de Equipo", url: REAL_PHOTOS.soldadoraTaller }
-        ],
-        description: "Set de medición eléctrica con pinza amperométrica, multímetro digital de pantalla LCD y detector de tensión sin contacto.",
-        specs: ["Medición de corriente AC y voltaje", "Pantalla digital retroiluminada", "Detector de tensión sin contacto"]
-      },
-      {
-        id: 12,
-        name: "PRENSA SARGENTO DE ACERO PARA TALLER Y CARPINTERIA",
-        category: "NEUMÁTICA",
-        stock: 22,
-        oldPrice: 54000,
-        price: 47500,
-        discountTag: "12% OFF",
-        img: REAL_PHOTOS.sargentoPrensa,
-        gallery: [
-          { label: "Prensa Sargento", url: REAL_PHOTOS.sargentoPrensa },
-          { label: "Herramientas de Taller", url: REAL_PHOTOS.cajaTubosLlaves }
-        ],
-        description: "Prensa sargento de barra de acero con mordazas de alta presión para fijar estructuras, marcos, tirantes y piezas durante el pegado o soldado.",
-        specs: ["Barra guía en acero de alta resistencia", "Mordaza móvil de ajuste rápido", "Mango giratorio de buen torque"]
-      },
-      {
-        id: 13,
-        name: "COMBO TALLER MECANICO COMPRESOR + JUEGO DE TUBOS",
-        category: "NEUMÁTICA",
-        stock: 5,
-        oldPrice: 1410000,
-        price: 1249000,
-        discountTag: "11% OFF",
-        img: REAL_PHOTOS.compresorIndustrial,
-        gallery: [
-          { label: "Compresor Base", url: REAL_PHOTOS.compresorIndustrial },
-          { label: "Set de Tubos Incluido", url: REAL_PHOTOS.cajaTubosLlaves }
-        ],
-        description: "Combo pensado para armar o renovar un puesto de trabajo mecánico combinando aire comprimido industrial y set completo de llaves y tubos.",
-        specs: ["Compresor de uso intensivo", "Maletín con llaves y tubos", "Ideal para taller mecánico o gomería"]
-      },
-      {
-        id: 14,
-        name: "COMBO OBRA Y MONTAJE TALADRO + ROTOMARTILLO",
-        category: "ELÉCTRICAS",
-        stock: 9,
-        oldPrice: 710000,
-        price: 629000,
-        discountTag: "11% OFF",
-        img: REAL_PHOTOS.rotopartilloObra,
-        gallery: [
-          { label: "Rotomartillo de Obra", url: REAL_PHOTOS.rotopartilloObra },
-          { label: "Taladro Inalámbrico", url: REAL_PHOTOS.taladroBateria }
-        ],
-        description: "Dúo de herramientas para obra y montaje que reúne perforación de alto impacto en hormigón y movilidad inalámbrica para fijaciones rápidas.",
-        specs: ["Rotomartillo SDS Plus + Taladro", "Cubrimiento de obra gruesa y terminaciones", "Garantía oficial HERRACOR"]
+        description: "Equipo multiproceso sinérgico diseñado para herrería pesada y carpintería metálica.",
+        specs: ["Corriente: 30A - 200A", "Alimentación: 220V Monofásica"]
       }
     ];
 
@@ -1736,9 +1528,9 @@
         price: Number(p.price),
         discount_tag: p.discountTag || "OFERTA",
         img: p.img,
-        gallery: p.gallery || [],
+        gallery: Array.isArray(p.gallery) ? p.gallery : [],
         description: p.description || "",
-        specs: p.specs || []
+        specs: Array.isArray(p.specs) ? p.specs : []
       };
     }
 
@@ -1752,9 +1544,9 @@
         price: Number(row.price),
         discountTag: row.discount_tag || "OFERTA",
         img: row.img,
-        gallery: row.gallery || [],
+        gallery: Array.isArray(row.gallery) ? row.gallery : [],
         description: row.description || "",
-        specs: row.specs || []
+        specs: Array.isArray(row.specs) ? row.specs : []
       };
     }
 
@@ -1774,29 +1566,33 @@
         if (error) {
           console.error("Error leyendo productos de Supabase:", error);
           const stored = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-          if (stored) {
-            return JSON.parse(stored);
-          }
-        }
-
-        const initialRows = DEFAULT_PRODUCTS.map(mapProductToDb);
-        const { error: seedError } = await sbClient.from("products").upsert(initialRows);
-        if (!seedError) {
-          localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(DEFAULT_PRODUCTS));
-          return DEFAULT_PRODUCTS;
+          return stored ? JSON.parse(stored) : DEFAULT_PRODUCTS;
         }
 
         const stored = localStorage.getItem(STORAGE_KEY_PRODUCTS);
         return stored ? JSON.parse(stored) : DEFAULT_PRODUCTS;
       },
 
+      async upsertSingleProduct(prodObj) {
+        const row = mapProductToDb(prodObj);
+        const { error } = await sbClient
+          .from("products")
+          .upsert([row], { onConflict: "id" });
+
+        if (error) {
+          console.error("Error guardando producto en Supabase:", error);
+          alert("No se pudo guardar el producto en Supabase: " + error.message);
+          return false;
+        }
+        return true;
+      },
+
       async saveAllProducts(productsList) {
         localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsList));
         const rows = productsList.map(mapProductToDb);
-        const { error } = await sbClient.from("products").upsert(rows);
+        const { error } = await sbClient.from("products").upsert(rows, { onConflict: "id" });
         if (error) {
           console.error("Error guardando productos en Supabase:", error);
-          alert("No se pudo guardar en Supabase: " + error.message);
           return false;
         }
         return true;
@@ -1948,9 +1744,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(TRANSFER_ALIAS).then(() => {
           showToast("Alias copiado: " + TRANSFER_ALIAS);
-        }).catch(() => {
-          fallbackCopyAlias();
-        });
+        }).catch(() => fallbackCopyAlias());
       } else {
         fallbackCopyAlias();
       }
@@ -1988,20 +1782,20 @@
 
     function normalizeGallery(prod) {
       const mainUrl = prod.img || REAL_PHOTOS.taladroBateria;
+      const list = [];
       if (Array.isArray(prod.gallery) && prod.gallery.length > 0) {
-        return prod.gallery
-          .map((item, idx) => {
-            if (typeof item === "string") {
-              return { label: idx === 0 ? "Foto Principal" : `Vista ${idx + 1}`, url: item };
-            }
-            return {
-              label: item.label || (idx === 0 ? "Foto Principal" : `Vista ${idx + 1}`),
-              url: item.url || mainUrl
-            };
-          })
-          .filter(g => typeof g.url === "string" && g.url.trim().length > 0);
+        prod.gallery.forEach((item, idx) => {
+          const url = typeof item === "string" ? item : (item && item.url);
+          if (typeof url === "string" && url.trim().length > 0) {
+            const label = idx === 0 ? "Foto Principal" : `Vista ${idx + 1}`;
+            list.push({ label, url: url.trim() });
+          }
+        });
       }
-      return [{ label: "Foto Principal", url: mainUrl }];
+      if (list.length === 0) {
+        list.push({ label: "Foto Principal", url: mainUrl });
+      }
+      return list;
     }
 
     async function initApp() {
@@ -2105,7 +1899,7 @@
             id="detailActiveImg"
             src="${firstPhoto.url}"
             alt="${safeTitle}"
-            onerror="onPhotoError(this, '${prod.img || REAL_PHOTOS.taladroBateria}')"
+            onerror="this.style.opacity='0.35'"
           />
           <span id="detailAngleBadge" class="detail-angle-badge">${firstPhoto.label}</span>
         </div>
@@ -2235,7 +2029,7 @@
       }
     }
 
-    function compressImageToDataUrl(file, maxWidth = 720, quality = 0.68) {
+    function compressImageToDataUrl(file, maxWidth = 600, quality = 0.6) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -2243,11 +2037,16 @@
           img.onload = () => {
             const canvas = document.createElement("canvas");
             const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            const out = canvas.toDataURL("image/jpeg", quality);
+            if (!out || !out.startsWith("data:image/")) {
+              reject(new Error("Imagen inválida"));
+              return;
+            }
+            resolve(out);
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -2285,16 +2084,19 @@
     async function handleExtraImgsSelect(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
-      showToast("Procesando fotos extra...");
+      showToast("Procesando segunda foto...");
       try {
-        const newDataUrls = [];
+        const validUrls = [];
         for (const f of files) {
-          newDataUrls.push(await compressImageToDataUrl(f));
+          const dataUrl = await compressImageToDataUrl(f);
+          if (!adminExtraImages.includes(dataUrl) && !validUrls.includes(dataUrl)) {
+            validUrls.push(dataUrl);
+          }
         }
-        adminExtraImages = [...adminExtraImages, ...newDataUrls];
+        adminExtraImages = [...adminExtraImages, ...validUrls];
         renderExtraImgsPreview(adminExtraImages);
         input.value = "";
-        showToast(`${newDataUrls.length} foto(s) extra lista(s)`);
+        showToast(`${validUrls.length} foto(s) extra lista(s)`);
       } catch (err) {
         alert("No se pudieron cargar las fotos extra.");
       }
@@ -2310,7 +2112,10 @@
       const box = document.getElementById("admExtraImgsPreview");
       const clearBtn = document.getElementById("admClearExtrasBtn");
       box.innerHTML = urls.map((u, i) => `
-        <img src="${u}" alt="Extra ${i + 1}" style="width:52px; height:52px; object-fit:cover; border-radius:4px; border:1px solid var(--border);" />
+        <div style="position:relative;">
+          <img src="${u}" alt="Vista ${i + 2}" style="width:56px; height:56px; object-fit:cover; border-radius:4px; border:1px solid var(--border);" />
+          <span style="display:block; font-size:9px; text-align:center; font-weight:700;">Vista ${i + 2}</span>
+        </div>
       `).join("");
       clearBtn.style.display = urls.length ? "inline-block" : "none";
     }
@@ -2386,9 +2191,10 @@
       const specsRaw = document.getElementById("admProdSpecs").value.trim();
       const specs = specsRaw ? specsRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
 
+      const cleanExtras = adminExtraImages.filter(url => typeof url === "string" && url.startsWith("data:image/"));
       const gallery = [
         { label: "Foto Principal", url: mainImg },
-        ...adminExtraImages.map((url, i) => ({ label: `Vista ${i + 2}`, url }))
+        ...cleanExtras.map((url, i) => ({ label: `Vista ${i + 2}`, url }))
       ];
 
       const prodObj = {
@@ -2405,11 +2211,7 @@
         specs
       };
 
-      const updatedList = editId
-        ? allProducts.map(p => p.id === Number(editId) ? prodObj : p)
-        : [prodObj, ...allProducts];
-
-      const ok = await apiService.saveAllProducts(updatedList);
+      const ok = await apiService.upsertSingleProduct(prodObj);
       if (!ok) return;
 
       allProducts = await apiService.getProducts();
